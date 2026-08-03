@@ -2,9 +2,12 @@ from fastapi import FastAPI
 import pandas as pd
 from sklearn.datasets import load_iris
 
+
+# App Constructor
 app = FastAPI()
 
 
+# Decorator specifies the "endpoint" for this function. We can call it by making a GET request to http://{api_url}/hello-world
 @app.get("/hello-world")
 def hello_world() -> str:
     """
