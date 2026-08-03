@@ -1,8 +1,8 @@
-from fastapi import FastApi
+from fastapi import FastAPI
 import pandas as pd
 from sklearn.datasets import load_iris
 
-app = FastApi()
+app = FastAPI()
 
 
 @app.get("/hello-world")
