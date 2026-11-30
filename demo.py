@@ -34,7 +34,7 @@ def add_two_numbers(a: int | float, b: int | float) -> int | float:
 @app.get("/iris-data")
 def fetch_data(format = None):
     """
-    Load the iris dataset. Grab the first row, return as a json object.
+    Load the iris dataset. Return the data in a format specified by user, defaults to CSV .
     """
 
     iris = load_iris(as_frame=True)
