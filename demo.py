@@ -7,7 +7,13 @@ from sklearn.datasets import load_iris
 app = FastAPI()
 
 
-# Decorator specifies the "endpoint" for this function. We can call it by making a GET request to http://{api_url}/hello-world
+# Decorator specifies the "endpoint" for this function. We can call it by making a GET request to http://{api_url}/
+@app.get("/")
+def welcome() -> str:
+    """Returns a welcome greeting for the root endpoint"""
+
+    return "Welcome to FastAPI"
+
 @app.get("/hello-world")
 def hello_world() -> str:
     """
@@ -26,14 +32,25 @@ def add_two_numbers(a: int | float, b: int | float) -> int | float:
 
 
 @app.get("/iris-data")
-def fetch_data():
+def fetch_data(format = None):
     """
-    Load the iris dataset. Grab the first row, return as a json object.
+    Load the iris dataset. Return the data in a format specified by user, defaults to CSV .
     """
 
     iris = load_iris(as_frame=True)
     df = iris.frame
     df["target"] = df["target"].map(dict(enumerate(iris.target_names)))
 
-    data_json = df.iloc[0].to_json()
-    return data_json
+    # Cleanup column names
+    df.columns = [ x.replace(" ", "") for x in df.columns]
+    df.columns = [ x.replace("(cm)", "") for x in df.columns]
+
+    match format:
+        case "json":
+            data = df.to_json()
+        case "xml":
+            data = df.to_xml()
+        case _:
+            data = df.to_csv()
+
+    return data
